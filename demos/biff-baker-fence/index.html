@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Biff Baker Fence Company | Tucson, AZ</title>
+    <style>
+        :root {
+            --forest: #2C4A3E;
+            --forest-dark: #1E332A;
+            --cedar: #D49A6A;
+            --cedar-hover: #BF8555;
+            --bg: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text: #2C3E35;
+            --text-muted: #66766E;
+            --border: #DCE3DE;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        /* Top Ribbon */
+        .demo-ribbon {
+            background-color: var(--cedar);
+            color: #fff;
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        /* Header */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo-area h1 {
+            font-size: 1.35rem;
+            color: var(--forest);
+            font-weight: 750;
+        }
+        .logo-area p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: var(--cedar);
+        }
+        .nav-phone {
+            background-color: var(--forest);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .nav-phone:hover {
+            background-color: var(--forest-dark);
+            color: #fff;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+            color: #fff;
+            padding: 80px 24px;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 32px;
+            color: #E2ECE8;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--cedar);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-primary:hover {
+            background-color: var(--cedar-hover);
+        }
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+        section {
+            margin-bottom: 60px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--forest);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(44,74,62,0.08);
+            border-color: var(--cedar);
+        }
+        .service-card h3 {
+            font-size: 1.25rem;
+            color: var(--forest);
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        /* Receptionist Feature & Demo */
+        .receptionist-section {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .receptionist-section {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
+        }
+        .receptionist-info h3 {
+            font-size: 1.8rem;
+            color: var(--forest);
+            margin-bottom: 16px;
+        }
+        .receptionist-info p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        .hours-badge {
+            display: inline-block;
+            background: #F0F4F2;
+            color: var(--forest);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        /* Simulator Widget */
+        .simulator-box {
+            background: #F8F9FA;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 24px;
+        }
+        .sim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+        .sim-title {
+            font-weight: 700;
+            color: var(--forest);
+            font-size: 1.05rem;
+        }
+        .sim-badge {
+            background: var(--cedar);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .sim-body {
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .sim-step {
+            display: none;
+        }
+        .sim-step.active {
+            display: block;
+        }
+        .sim-step p {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .sim-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        .sim-btns {
+            display: flex;
+            gap: 10px;
+        }
+        .sim-btn {
+            background: var(--forest);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .sim-btn:hover {
+            background: var(--forest-dark);
+        }
+        .sim-reset {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .sim-summary {
+            background: #EBF2EE;
+            border: 1px solid #C5D9CD;
+            padding: 16px;
+            border-radius: 6px;
+            color: var(--forest);
+            font-size: 0.9rem;
+        }
+        .sim-summary strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .contact-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px;
+            text-align: center;
+        }
+        .contact-card h4 {
+            color: var(--forest);
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+        .contact-card p, .contact-card a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+        .contact-card a:hover {
+            color: var(--cedar);
+        }
+        /* Footer */
+        footer {
+            background: var(--forest-dark);
+            color: #A2B5AB;
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        footer p {
+            margin-bottom: 8px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        footer .footer-disclaimer {
+            color: #809689;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="demo-ribbon">
+        DEMO PREVIEW — an unofficial sample website built for Biff Baker Fence Company by Pindola Systems. Not the official website.
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <h1>Biff Baker Fence Company</h1>
+                <p>Serving Tucson Since 1978 &bull; Family Owned</p>
+            </div>
+            <nav>
+                <a href="#services">Fencing & Doors</a>
+                <a href="#receptionist">Receptionist Demo</a>
+                <a href="#contact">Contact</a>
+                <a href="tel:5203239427" class="nav-phone">(520) 323-9427</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Quality Fencing & Metalwork in Tucson</h2>
+            <p>Family-owned and operated since 1978. Expert installation and craftsmanship for residential and commercial properties across Tucson, Arizona.</p>
+            <a href="tel:5203239427" class="btn-primary">Call (520) 323-9427</a>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <section id="services">
+            <h2 class="section-title">Our Fencing & Gate Services</h2>
+            <p class="section-sub">Built to last with professional craftsmanship and durable materials.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Wood Fences</h3>
+                    <p>Classic, sturdy wood fencing designed for privacy, security, and natural aesthetic appeal tailored to your property.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Vinyl Fences</h3>
+                    <p>Low-maintenance, weather-resistant vinyl fences that maintain their clean, beautiful look for years with zero painting required.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Chain Link Fences</h3>
+                    <p>Cost-effective, highly durable chain link solutions ideal for secure boundary definition on residential and commercial lots.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Ornamental Iron Fences</h3>
+                    <p>Elegant and robust ornamental iron fencing that adds timeless security and distinguished street appeal to your property.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Automated Gates</h3>
+                    <p>Custom automated driveway and entry gates engineered for seamless daily operation and enhanced property security.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Custom Metal Doors</h3>
+                    <p>Handcrafted custom metal doors built to exact specifications for durability, security, and distinctive design.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="receptionist">
+            <div class="receptionist-section">
+                <div class="receptionist-info">
+                    <h3>Never Miss a Quote Request</h3>
+                    <p>Office hours are Monday to Friday, 8:00 AM to 4:00 PM. Fence quote requests that come in after hours or over the weekend reach an empty office and can be missed.</p>
+                    <p>An AI receptionist can answer calls after hours in the company's name, take the caller's name, callback number, and project details, log the inquiry securely, give a clear callback expectation, and never quote prices.</p>
+                    <div class="hours-badge">Office Hours: Mon-Fri, 8:00 AM – 4:00 PM</div>
+                </div>
+                <div>
+                    <div class="simulator-box">
+                        <div class="sim-header">
+                            <span class="sim-title">AI Receptionist Simulation</span>
+                            <span class="sim-badge">Demo Only</span>
+                        </div>
+                        <div class="sim-body" id="simContainer">
+                            <!-- Step 0: Start -->
+                            <div class="sim-step active" id="step0">
+                                <p>Test how an AI receptionist handles after-hours quote inquiries professionally.</p>
+                                <button class="sim-btn" onclick="startSim()">Start Simulation</button>
+                            </div>
+                            <!-- Step 1: Name -->
+                            <div class="sim-step" id="step1">
+                                <p><strong>Step 1 of 3:</strong> "Thank you for calling Biff Baker Fence Company. May I have your name please?"</p>
+                                <input type="text" id="simName" class="sim-input" placeholder="e.g. Sarah Jenkins">
+                                <button class="sim-btn" onclick="nextSim(1)">Next</button>
+                            </div>
+                            <!-- Step 2: Phone -->
+                            <div class="sim-step" id="step2">
+                                <p><strong>Step 2 of 3:</strong> "What is the best callback number to reach you?"</p>
+                                <input type="text" id="simPhone" class="sim-input" placeholder="e.g. (520) 555-0199">
+                                <button class="sim-btn" onclick="nextSim(2)">Next</button>
+                            </div>
+                            <!-- Step 3: Project -->
+                            <div class="sim-step" id="step3">
+                                <p><strong>Step 3 of 3:</strong> "What kind of fence, gate, or metal door project are you planning?"</p>
+                                <input type="text" id="simProject" class="sim-input" placeholder="e.g. Wood privacy fence replacement">
+                                <button class="sim-btn" onclick="finishSim()">Submit Details</button>
+                            </div>
+                            <!-- Step 4: Result -->
+                            <div class="sim-step" id="step4">
+                                <div class="sim-summary">
+                                    <strong>Logged for Callback:</strong>
+                                    <span id="summaryText"></span>
+                                    <p style="margin-top: 8px; font-size: 0.85rem; color: #55665D;">"Thank you! Your details have been logged. Someone from Biff Baker Fence Company will call you back during business hours (Mon-Fri, 8 AM - 4 PM)."</p>
+                                </div>
+                                <button class="sim-reset" style="margin-top: 16px;" onclick="resetSim()">Run Simulation Again</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-sub">Get in touch with Biff Baker Fence Company.</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h4>Location</h4>
+                    <p>3540 E Golf Links Rd<br>Tucson, AZ</p>
+                </div>
+                <div class="contact-card">
+                    <h4>Phone & Email</h4>
+                    <p><a href="tel:5203239427">(520) 323-9427</a></p>
+                    <p style="margin-top: 8px;"><a href="mailto:sales@biffbakerfence.com">sales@biffbakerfence.com</a></p>
+                </div>
+                <div class="contact-card">
+                    <h4>Office Hours</h4>
+                    <p>Monday – Friday<br>8:00 AM – 4:00 PM</p>
+                    <p style="margin-top: 8px; font-weight: 500; color: var(--forest);">Serving Tucson since 1978 &bull; Family owned</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; Biff Baker Fence Company. All rights reserved. Unofficial sample demo built by Pindola Systems.</p>
+        <p class="footer-disclaimer">Facts taken from publicly available information on 2026-12-23.</p>
+    </footer>
+
+    <script>
+        let simData = { name: '', phone: '', project: '' };
+
+        function startSim() {
+            document.getElementById('step0').classList.remove('active');
+            document.getElementById('step1').classList.add('active');
+        }
+
+        function nextSim(step) {
+            if (step === 1) {
+                const val = document.getElementById('simName').value.trim();
+                if (!val) { alert('Please enter a name.'); return; }
+                simData.name = val;
+                document.getElementById('step1').classList.remove('active');
+                document.getElementById('step2').classList.add('active');
+            } else if (step === 2) {
+                const val = document.getElementById('simPhone').value.trim();
+                if (!val) { alert('Please enter a callback number.'); return; }
+                simData.phone = val;
+                document.getElementById('step2').classList.remove('active');
+                document.getElementById('step3').classList.add('active');
+            }
+        }
+
+        function finishSim() {
+            const val = document.getElementById('simProject').value.trim();
+            if (!val) { alert('Please describe your project.'); return; }
+            simData.project = val;
+            
+            document.getElementById('summaryText').innerHTML = 
+                `Name: ${escapeHtml(simData.name)}<br>` +
+                `Phone: ${escapeHtml(simData.phone)}<br>` +
+                `Project: ${escapeHtml(simData.project)}`;
+
+            document.getElementById('step3').classList.remove('active');
+            document.getElementById('step4').classList.add('active');
+        }
+
+        function resetSim() {
+            simData = { name: '', phone: '', project: '' };
+            document.getElementById('simName').value = '';
+            document.getElementById('simPhone').value = '';
+            document.getElementById('simProject').value = '';
+            document.getElementById('step4').classList.remove('active');
+            document.getElementById('step0').classList.add('active');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+    </script>
+</body>
+</html>
