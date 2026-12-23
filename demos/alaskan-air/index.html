@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Alaskan Air Conditioning & Heating - Demo Preview</title>
+    <style>
+        :root {
+            --navy: #0A192F;
+            --ice-blue: #E0F2FE;
+            --primary: #0284C7;
+            --primary-dark: #0369A1;
+            --text: #1E293B;
+            --bg: #F8FAFC;
+            --white: #FFFFFF;
+            --border: #CBD5E1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        .ribbon {
+            background-color: var(--navy);
+            color: var(--ice-blue);
+            text-align: center;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .phone-btn {
+            background-color: var(--ice-blue);
+            color: var(--primary-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #1E3A8A 100%);
+            color: var(--white);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--ice-blue);
+            margin-bottom: 2rem;
+        }
+        .btn {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.75rem 1.75rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1rem;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.75rem;
+            margin-bottom: 2.5rem;
+            color: var(--navy);
+            font-weight: 700;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .service-card h3 {
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+        .service-card p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        
+        .receptionist-section {
+            background-color: var(--ice-blue);
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            margin: 2rem 1rem;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .receptionist-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .receptionist-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+        .receptionist-info h2 {
+            color: var(--navy);
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+        .receptionist-info p {
+            color: #334155;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .demo-widget {
+            background: var(--white);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .demo-badge {
+            background: #FEF3C7;
+            color: #92400E;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        .chat-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            height: 220px;
+            padding: 1rem;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .msg {
+            max-width: 85%;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            line-height: 1.4;
+        }
+        .msg.bot {
+            background: var(--white);
+            color: var(--text);
+            align-self: flex-start;
+            border: 1px solid var(--border);
+        }
+        .msg.user {
+            background: var(--primary);
+            color: var(--white);
+            align-self: flex-end;
+        }
+        .widget-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .widget-controls input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 0.375rem;
+            font-size: 0.9rem;
+        }
+        
+        .contact-section {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+        }
+        .contact-box {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .contact-box p {
+            margin-bottom: 0.75rem;
+            font-size: 1.05rem;
+        }
+        
+        footer {
+            background: var(--navy);
+            color: #94A3B8;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.85rem;
+        }
+        footer p { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <div class="ribbon">
+        DEMO PREVIEW — an unofficial sample website built for Alaskan Air Conditioning & Heating by Pindola Systems. Not the official website.
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Alaskan Air Conditioning & Heating</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#receptionist">AI Receptionist Demo</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="tel:5208155555" class="phone-btn">(520) 815-5555</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Reliable Heating, Cooling & Plumbing in Tucson</h1>
+            <p>Serving Tucson since 1972. Ready to service you 24/7 with professional emergency service when you need it most.</p>
+            <a href="tel:5208155555" class="btn">Call (520) 815-5555</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Our Professional Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Heating</h3>
+                <p>Complete heating system maintenance, repairs, and installations to keep your home warm during cooler months.</p>
+            </div>
+            <div class="service-card">
+                <h3>Cooling</h3>
+                <p>Expert air conditioning repairs, tune-ups, and cooling solutions designed for Tucson's demanding climate.</p>
+            </div>
+            <div class="service-card">
+                <h3>Plumbing</h3>
+                <p>Reliable plumbing services handling repairs, leaks, fixtures, and maintenance for your home or business.</p>
+            </div>
+            <div class="service-card">
+                <h3>Electrical</h3>
+                <p>Safe and dependable electrical repairs, wiring checks, and troubleshooting by qualified technicians.</p>
+            </div>
+            <div class="service-card">
+                <h3>24/7 Service</h3>
+                <p>Ready to service you around the clock, ensuring comfort and safety whenever issues arise.</p>
+            </div>
+            <div class="service-card">
+                <h3>Emergency Service</h3>
+                <p>Prompt response for urgent heating, cooling, plumbing, or electrical failures when you can't wait.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="receptionist" class="receptionist-section">
+        <div class="receptionist-grid">
+            <div class="receptionist-info">
+                <h2>Never Miss an After-Hours Call</h2>
+                <p>Emergency calls come at all hours, and phone lines can be busy. When customers call outside regular hours, missed calls mean missed opportunities.</p>
+                <p>An AI receptionist can answer incoming calls in the company's name, take the caller's name, phone number, and what the issue is, log it securely, give a clear callback expectation, and never quote prices.</p>
+                <p>Test the interactive simulation on the right to see how an AI receptionist handles incoming inquiries seamlessly.</p>
+            </div>
+            <div>
+                <div class="demo-widget">
+                    <span class="demo-badge">Simulation Widget</span>
+                    <div id="chatBox" class="chat-box">
+                        <div class="msg bot">Hello! Welcome to Alaskan Air Conditioning & Heating. I'm your virtual assistant. Click Start Simulation to test our after-hours call handling.</div>
+                    </div>
+                    <div id="inputArea" class="widget-controls">
+                        <button id="actionBtn" class="btn" style="width:100%;">Start Simulation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-box">
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">Contact Us</h2>
+            <p><strong>Address:</strong> 2305 N 7th Ave, Tucson, AZ</p>
+            <p><strong>Phone:</strong> <a href="tel:5208155555" style="color: var(--primary); text-decoration: none;">(520) 815-5555</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@alaskanac.com" style="color: var(--primary); text-decoration: none;">info@alaskanac.com</a></p>
+            <p style="margin-top: 1rem; color: #64748B;">Serving Tucson since 1972 • Ready to service you 24/7 • Emergency service available</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>DEMO PREVIEW — Built by Pindola Systems as an unofficial sample for Alaskan Air Conditioning & Heating.</p>
+        <p>Facts taken from publicly available information on 2026-12-23.</p>
+    </footer>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const actionBtn = document.getElementById('actionBtn');
+        const inputArea = document.getElementById('inputArea');
+
+        let step = 0;
+        let data = { name: '', phone: '', issue: '' };
+
+        function addMsg(text, sender) {
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.textContent = text;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        actionBtn.addEventListener('click', () => {
+            if (step === 0) {
+                step = 1;
+                addMsg("Start Simulation", "user");
+                setTimeout(() => {
+                    addMsg("Thank you for calling Alaskan Air Conditioning & Heating. May I please have your name?", "bot");
+                    setInputElement("Enter your name...");
+                }, 500);
+            } else if (step === 1) {
+                const val = document.getElementById('userInput').value.trim();
+                if (!val) return;
+                data.name = val;
+                addMsg(val, "user");
+                step = 2;
+                setTimeout(() => {
+                    addMsg(`Thanks, ${data.name}. What is the best callback phone number?`, "bot");
+                    setInputElement("Enter phone number...", "tel");
+                }, 500);
+            } else if (step === 2) {
+                const val = document.getElementById('userInput').value.trim();
+                if (!val) return;
+                data.phone = val;
+                addMsg(val, "user");
+                step = 3;
+                setTimeout(() => {
+                    addMsg("Could you briefly describe your issue? (e.g. heating, cooling, plumbing, or electrical)", "bot");
+                    setInputElement("Describe issue...");
+                }, 500);
+            } else if (step === 3) {
+                const val = document.getElementById('userInput'].value.trim();
+                if (!val) return;
+                data.issue = val;
+                addMsg(val, "user");
+                step = 4;
+                setTimeout(() => {
+                    addMsg(`Logged for callback: Name: ${data.name}, Phone: ${data.phone}, Issue: ${data.issue}. Our team will follow up shortly!`, "bot");
+                    inputArea.innerHTML = '<button id="resetBtn" class="btn" style="width:100%;">Restart Simulation</button>';
+                    document.getElementById('resetBtn').addEventListener('click', resetSim);
+                }, 500);
+            }
+        });
+
+        function setInputElement(placeholder, type = "text") {
+            inputArea.innerHTML = `
+                <input type="${type}" id="userInput" placeholder="${placeholder}" style="flex:1; padding:0.5rem; border:1px solid #CBD5E1; border-radius:0.375rem; font-size:0.9rem;" />
+                <button id="actionBtn" class="btn">Send</button>
+            `;
+            document.getElementById('actionBtn').addEventListener('click', () => {
+                actionBtnRef();
+            });
+            document.getElementById('userInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') actionBtnRef();
+            });
+            document.getElementById('userInput').focus();
+        }
+
+        function actionBtnRef() {
+            actionBtn.click();
+        }
+
+        function resetSim() {
+            step = 0;
+            data = { name: '', phone: '', issue: '' };
+            chatBox.innerHTML = '<div class="msg bot">Hello! Welcome to Alaskan Air Conditioning & Heating. I\'m your virtual assistant. Click Start Simulation to test our after-hours call handling.</div>';
+            inputArea.innerHTML = '<button id="actionBtn" class="btn" style="width:100%;">Start Simulation</button>';
+            document.getElementById('actionBtn').addEventListener('click', () => {
+                actionBtn.click();
+            });
+        }
+    </script>
+</body>
+</html>
