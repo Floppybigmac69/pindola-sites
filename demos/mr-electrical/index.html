@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>M & R Electrical Services LLC | Tucson, AZ</title>
+    <style>
+        :root {
+            --navy: #0a192f;
+            --navy-light: #172a45;
+            --yellow: #f59e0b;
+            --yellow-hover: #d97706;
+            --text-dark: #333333;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+            --border-color: #cbd5e1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
+        
+        /* Top Ribbon */
+        .demo-ribbon { background: var(--yellow); color: var(--navy); text-align: center; padding: 0.6rem 1rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; }
+        
+        /* Header */
+        header { background: var(--navy); color: var(--text-light); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .logo h1 { font-size: 1.25rem; font-weight: 700; color: var(--text-light); }
+        .logo span { color: var(--yellow); display: block; font-size: 0.75rem; font-weight: 400; }
+        nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+        nav a { color: var(--text-light); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+        nav a:hover { color: var(--yellow); }
+        .header-phone { background: var(--yellow); color: var(--navy); padding: 0.5rem 1rem; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+        .header-phone:hover { background: var(--yellow-hover); }
+
+        /* Hero */
+        .hero { background: linear-gradient(rgba(10,25,47,0.9), rgba(10,25,47,0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%230a192f" width="100" height="100"/><path d="M0 0l100 100M100 0L0 100" stroke="%23172a45" stroke-width="2"/></svg>'); color: var(--text-light); padding: 5rem 2rem; text-align: center; }
+        .hero-container { max-width: 800px; margin: 0 auto; }
+        .hero h2 { font-size: 2.5rem; margin-bottom: 1rem; font-weight: 800; color: var(--text-light); line-height: 1.2; }
+        .hero h2 span { color: var(--yellow); }
+        .hero p { font-size: 1.15rem; margin-bottom: 2rem; color: #cbd5e1; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .btn { display: inline-block; background: var(--yellow); color: var(--navy); padding: 0.8rem 2rem; border-radius: 6px; font-weight: 700; text-decoration: none; font-size: 1.05rem; transition: background 0.2s, transform 0.1s; border: none; cursor: pointer; }
+        .btn:hover { background: var(--yellow-hover); transform: translateY(-1px); }
+
+        /* Sections */
+        section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+        section h3 { font-size: 2rem; text-align: center; margin-bottom: 3rem; color: var(--navy); font-weight: 700; position: relative; }
+        section h3::after { content: ''; display: block; width: 60px; height: 4px; background: var(--yellow); margin: 0.5rem auto 0; border-radius: 2px; }
+
+        /* Services Grid */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: white; padding: 2.5rem 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid var(--yellow); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-3px); }
+        .card h4 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--navy); }
+        .card p { color: #475569; font-size: 0.95rem; }
+
+        /* Why / Features */
+        .why-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .why-item { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); text-align: center; }
+        .why-item h4 { color: var(--navy); margin-bottom: 0.75rem; font-size: 1.1rem; }
+        .why-item p { color: #475569; font-size: 0.95rem; }
+
+        /* Receptionist Section & Widget */
+        .receptionist-section { background: var(--navy); color: var(--text-light); border-radius: 12px; padding: 4rem 2rem; margin: 2rem auto; }
+        .receptionist-section h3 { color: var(--text-light); }
+        .receptionist-content { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; max-width: 1000px; margin: 0 auto; }
+        @media (max-width: 768px) { .receptionist-content { grid-template-columns: 1fr; } }
+        .receptionist-text p { margin-bottom: 1.25rem; color: #cbd5e1; }
+        .receptionist-text ul { list-style: none; padding: 0; }
+        .receptionist-text li { margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; color: var(--text-light); font-size: 0.95rem; }
+        .receptionist-text li::before { content: '✓'; color: var(--yellow); font-weight: bold; }
+
+        /* Interactive Widget */
+        .widget-box { background: var(--navy-light); border: 1px solid #334155; border-radius: 8px; padding: 2rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); }
+        .widget-badge { display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--yellow); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .widget-screen { background: #0f172a; padding: 1.5rem; border-radius: 6px; min-height: 180px; display: flex; flex-direction: column; justify-content: center; margin-bottom: 1.25rem; border: 1px solid #1e293b; }
+        .widget-screen p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1rem; }
+        .widget-input { width: 100%; padding: 0.75rem; border-radius: 4px; border: 1px solid #475569; background: #1e293b; color: white; font-size: 0.95rem; margin-bottom: 1rem; }
+        .widget-input:focus { outline: none; border-color: var(--yellow); }
+        .widget-btn-group { display: flex; gap: 0.75rem; }
+
+        /* Contact Section */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; background: white; padding: 3rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .contact-info h4 { color: var(--navy); margin-bottom: 1rem; font-size: 1.2rem; }
+        .contact-info p { margin-bottom: 0.75rem; color: #475569; }
+        .contact-info a { color: var(--navy); font-weight: 600; text-decoration: none; }
+        .contact-info a:hover { color: var(--yellow-hover); text-decoration: underline; }
+
+        /* Footer */
+        footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 2.5rem 2rem; font-size: 0.85rem; margin-top: 4rem; border-top: 1px solid #1e293b; }
+        footer p { margin-bottom: 0.5rem; }
+        footer .demo-notice { color: var(--yellow); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="demo-ribbon">
+        DEMO PREVIEW — an unofficial sample website built for M & R Electrical Services LLC by Pindola Systems. Not the official website.
+    </div>
+
+    <header>
+        <div class="logo">
+            <h1>M & R Electrical Services LLC</h1>
+            <span>Tucson & Surrounding Areas</span>
+        </div>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#why">Why Us</a>
+            <a href="#receptionist">AI Receptionist</a>
+            <a href="#contact">Contact</a>
+            <a href="tel:5203589439" class="header-phone">(520) 358-9439</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <h2>Expert Electrical Work for Tucson with <span>Over 20 Years Experience</span></h2>
+            <p>From essential panel upgrades to professional lighting and kitchen hood systems, M & R Electrical Services delivers reliable solutions across Tucson and surrounding areas.</p>
+            <a href="tel:5203589439" class="btn">Call (520) 358-9439</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <h3>Our Core Services</h3>
+        <div class="services-grid">
+            <div class="card">
+                <h4>Lighting Installation & Repair</h4>
+                <p>Professional indoor and outdoor lighting solutions designed to brighten your property safely and efficiently.</p>
+            </div>
+            <div class="card">
+                <h4>Panel Upgrades</h4>
+                <p>Modernize your electrical panel to handle today's power demands reliably, safely, and up to current standards.</p>
+            </div>
+            <div class="card">
+                <h4>Kitchen Hood Systems</h4>
+                <p>Specialized electrical wiring and hookups for residential and commercial kitchen ventilation and hood systems.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="why">
+        <h3>Why Choose M & R Electrical</h3>
+        <div class="why-container">
+            <div class="why-item">
+                <h4>20+ Years Experience</h4>
+                <p>Decades of hands-on expertise handling complex electrical projects throughout Tucson and surrounding areas.</p>
+            </div>
+            <div class="why-item">
+                <h4>24-Hour Satisfaction Promise</h4>
+                <p>Our commitment to quality workmanship backed by our dedicated 24-hour satisfaction promise.</p>
+            </div>
+            <div class="why-item">
+                <h4>Military & First Responder Discount</h4>
+                <p>Proudly offering special discounts to honor and support our local military members and first responders.</p>
+            </div>
+        </div>
+    </section>
+
+    <div style="max-width: 1100px; margin: 0 auto; padding: 0 2rem;">
+        <section id="receptionist" class="receptionist-section">
+            <div class="receptionist-content">
+                <div class="receptionist-text">
+                    <h3>Never Miss a Call</h3>
+                    <p>Electricians are frequently on active jobs with their hands full, making it easy to miss inquiries about lighting, panels, or kitchen hoods.</p>
+                    <p>An AI receptionist can ensure every single call is answered professionally in M & R's name, capturing crucial project details while you work.</p>
+                    <ul>
+                        <li>Greets callers professionally in your business name</li>
+                        <li>Takes caller name, callback number, and job details</li>
+                        <li>Logs requests instantly for quick review</li>
+                        <li>Provides clear callback expectations without quoting prices</li>
+                    </ul>
+                </div>
+                <div class="widget-box">
+                    <span class="widget-badge">Simulation Widget</span>
+                    <div class="widget-screen" id="widgetScreen">
+                        <p>Test the AI Receptionist simulation. Experience how customer inquiries are handled when your hands are full on the job.</p>
+                        <button class="btn" id="startBtn" onclick="startSim()">Start Simulation</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="contact">
+        <h3>Contact & Service Area</h3>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h4>Get in Touch</h4>
+                <p><strong>Phone:</strong> <a href="tel:5203589439">(520) 358-9439</a></p>
+                <p><strong>Email:</strong> <a href="mailto:mndrelectrical@gmail.com">mndrelectrical@gmail.com</a></p>
+                <p><strong>Service Area:</strong> Tucson and surrounding areas</p>
+            </div>
+            <div class="contact-info">
+                <h4>Location & Hours</h4>
+                <p><strong>Address:</strong><br>2100 E Speedway Blvd Unit 43685<br>Tucson, AZ</p>
+                <p><strong>Experience:</strong> More than 20 years</p>
+                <p><strong>Promise:</strong> 24-hour satisfaction promise</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="demo-notice">DEMO PREVIEW — Built by Pindola Systems for M & R Electrical Services LLC.</p>
+        <p>Facts taken from publicly available information on 2026-12-23.</p>
+    </footer>
+
+    <script>
+        let simState = { step: 0, name: '', phone: '', work: '' };
+
+        function startSim() {
+            simState = { step: 1, name: '', phone: '', work: '' };
+            renderSim();
+        }
+
+        function renderSim() {
+            const screen = document.getElementById('widgetScreen');
+            if (simState.step === 1) {
+                screen.innerHTML = `
+                    <p>AI: "Thank you for calling M & R Electrical Services. May I have your name?"</p>
+                    <input type="text" id="simInput" class="widget-input" placeholder="Enter your name..." autofocus />
+                    <div class="widget-btn-group">
+                        <button class="btn" onclick="nextSimStep()">Next</button>
+                    </div>
+                `;
+            } else if (simState.step === 2) {
+                screen.innerHTML = `
+                    <p>AI: "Thanks, ${simState.name}. What is the best callback phone number?"</p>
+                    <input type="text" id="simInput" class="widget-input" placeholder="Enter phone number..." autofocus />
+                    <div class="widget-btn-group">
+                        <button class="btn" onclick="nextSimStep()">Next</button>
+                    </div>
+                `;
+            } else if (simState.step === 3) {
+                screen.innerHTML = `
+                    <p>AI: "Got it. What electrical work do you need help with (e.g. lighting, panel upgrade, kitchen hood)?"</p>
+                    <input type="text" id="simInput" class="widget-input" placeholder="Describe electrical work..." autofocus />
+                    <div class="widget-btn-group">
+                        <button class="btn" onclick="nextSimStep()">Submit</button>
+                    </div>
+                `;
+            } else if (simState.step === 4) {
+                screen.innerHTML = `
+                    <p style="color: var(--yellow); font-weight: bold;">Logged for Callback</p>
+                    <p style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Name:</strong> ${simState.name}</p>
+                    <p style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>Phone:</strong> ${simState.phone}</p>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem;"><strong>Work:</strong> ${simState.work}</p>
+                    <p style="font-size: 0.8rem; color: #94a3b8;">Details logged successfully. M & R Electrical will call you back within expected hours.</p>
+                    <button class="btn" onclick="startSim()">Restart Simulation</button>
+                `;
+            }
+        }
+
+        function nextSimStep() {
+            const input = document.getElementById('simInput');
+            if (input) {
+                const val = input.value.trim();
+                if (!val && simState.step < 4) return;
+                if (simState.step === 1) simState.name = val;
+                else if (simState.step === 2) simState.phone = val;
+                else if (simState.step === 3) simState.work = val;
+            }
+            simState.step++;
+            renderSim();
+        }
+    </script>
+</body>
+</html>
