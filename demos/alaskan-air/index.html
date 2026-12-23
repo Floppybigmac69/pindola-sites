@@ -283,37 +283,37 @@
     <section class="hero">
         <div class="hero-content">
             <h1>Reliable Heating, Cooling & Plumbing in Tucson</h1>
-            <p>Serving Tucson since 1972. Ready to service you 24/7 with professional emergency service when you need it most.</p>
+            <p>Serving Tucson since 1972. Ready to service you 24/7, with emergency service.</p>
             <a href="tel:5208155555" class="btn">Call (520) 815-5555</a>
         </div>
     </section>
 
     <section id="services">
-        <h2 class="section-title">Our Professional Services</h2>
+        <h2 class="section-title">Our Services</h2>
         <div class="services-grid">
             <div class="service-card">
                 <h3>Heating</h3>
-                <p>Complete heating system maintenance, repairs, and installations to keep your home warm during cooler months.</p>
+                <p>Heating services for Tucson, available 24/7.</p>
             </div>
             <div class="service-card">
                 <h3>Cooling</h3>
-                <p>Expert air conditioning repairs, tune-ups, and cooling solutions designed for Tucson's demanding climate.</p>
+                <p>Cooling and air conditioning services for Tucson, available 24/7.</p>
             </div>
             <div class="service-card">
                 <h3>Plumbing</h3>
-                <p>Reliable plumbing services handling repairs, leaks, fixtures, and maintenance for your home or business.</p>
+                <p>Plumbing services for Tucson, available 24/7.</p>
             </div>
             <div class="service-card">
                 <h3>Electrical</h3>
-                <p>Safe and dependable electrical repairs, wiring checks, and troubleshooting by qualified technicians.</p>
+                <p>Electrical services for Tucson, available 24/7.</p>
             </div>
             <div class="service-card">
                 <h3>24/7 Service</h3>
-                <p>Ready to service you around the clock, ensuring comfort and safety whenever issues arise.</p>
+                <p>Ready to service you around the clock.</p>
             </div>
             <div class="service-card">
                 <h3>Emergency Service</h3>
-                <p>Prompt response for urgent heating, cooling, plumbing, or electrical failures when you can't wait.</p>
+                <p>Emergency service for heating, cooling, plumbing, and electrical needs.</p>
             </div>
         </div>
     </section>
@@ -324,13 +324,13 @@
                 <h2>Never Miss an After-Hours Call</h2>
                 <p>Emergency calls come at all hours, and phone lines can be busy. When customers call outside regular hours, missed calls mean missed opportunities.</p>
                 <p>An AI receptionist can answer incoming calls in the company's name, take the caller's name, phone number, and what the issue is, log it securely, give a clear callback expectation, and never quote prices.</p>
-                <p>Test the interactive simulation on the right to see how an AI receptionist handles incoming inquiries seamlessly.</p>
+                <p>Use the simulation on the right to see how an AI receptionist can handle incoming inquiries.</p>
             </div>
             <div>
                 <div class="demo-widget">
                     <span class="demo-badge">Simulation Widget</span>
                     <div id="chatBox" class="chat-box">
-                        <div class="msg bot">Hello! Welcome to Alaskan Air Conditioning & Heating. I'm your virtual assistant. Click Start Simulation to test our after-hours call handling.</div>
+                        <div class="msg bot">Hello! Welcome to Alaskan Air Conditioning & Heating. I'm your virtual assistant. Click Start Simulation to try a sample call. (Simulation only; no call is placed.)</div>
                     </div>
                     <div id="inputArea" class="widget-controls">
                         <button id="actionBtn" class="btn" style="width:100%;">Start Simulation</button>
@@ -400,7 +400,7 @@
                     setInputElement("Describe issue...");
                 }, 500);
             } else if (step === 3) {
-                const val = document.getElementById('userInput'].value.trim();
+                const val = document.getElementById('userInput').value.trim();
                 if (!val) return;
                 data.issue = val;
                 addMsg(val, "user");
@@ -434,7 +434,7 @@
         function resetSim() {
             step = 0;
             data = { name: '', phone: '', issue: '' };
-            chatBox.innerHTML = '<div class="msg bot">Hello! Welcome to Alaskan Air Conditioning & Heating. I\'m your virtual assistant. Click Start Simulation to test our after-hours call handling.</div>';
+            chatBox.innerHTML = '<div class="msg bot">Hello! Welcome to Alaskan Air Conditioning & Heating. I\'m your virtual assistant. Click Start Simulation to try a sample call. (Simulation only; no call is placed.)</div>';
             inputArea.innerHTML = '<button id="actionBtn" class="btn" style="width:100%;">Start Simulation</button>';
             document.getElementById('actionBtn').addEventListener('click', () => {
                 actionBtn.click();
