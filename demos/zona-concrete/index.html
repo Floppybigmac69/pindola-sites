@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Zona Concrete, LLC | Tucson, AZ</title>
+    <style>
+        :root {
+            --terracotta: #b84a39;
+            --terracotta-dark: #96382b;
+            --cream: #fbf9f4;
+            --cream-card: #f3efe6;
+            --charcoal: #2d2b2a;
+            --muted: #6b6764;
+            --border: #e2ded4;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: var(--cream); color: var(--charcoal); line-height: 1.6; }
+        
+        .ribbon {
+            background-color: var(--terracotta);
+            color: white;
+            text-align: center;
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+        
+        header {
+            background-color: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            text-decoration: none;
+        }
+        .logo span { color: var(--terracotta); }
+        nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+        nav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+        nav a:hover { color: var(--terracotta); }
+        .header-phone {
+            background-color: var(--cream-card);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.9rem;
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .header-phone:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        @media(min-width: 768px) {
+            .hero { grid-template-columns: 3fr 2fr; padding: 5rem 1.5rem 4rem; }
+        }
+        .hero-content h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+        .hero-content h1 span { color: var(--terracotta); }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--terracotta);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover { background-color: var(--terracotta-dark); }
+        
+        .hero-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .hero-card h3 { margin-bottom: 1rem; font-size: 1.2rem; }
+        .hero-card ul { list-style: none; margin-bottom: 1.5rem; }
+        .hero-card li { margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.950rem; color: var(--muted); }
+        .hero-card li svg { width: 16px; height: 16px; color: var(--terracotta); flex-shrink: 0; }
+
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--charcoal);
+        }
+        .section-desc {
+            color: var(--muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            font-size: 1.05rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .service-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 1.75rem;
+            border-radius: 6px;
+        }
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+        }
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .why-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media(min-width: 768px) {
+            .why-container { grid-template-columns: 1fr 1fr; align-items: center; }
+        }
+        .why-text p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .receptionist-section {
+            background-color: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin: 2rem auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .sim-box {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            max-width: 550px;
+        }
+        .sim-tag {
+            display: inline-block;
+            background: #e9e5dc;
+            color: var(--charcoal);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .sim-console {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1.25rem;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .sim-msg {
+            font-size: 0.95rem;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+        .sim-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .sim-input {
+            flex: 1;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media(min-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .contact-info {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 6px;
+        }
+        .contact-info p {
+            margin-bottom: 0.75rem;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+        .contact-info strong { color: var(--charcoal); }
+
+        footer {
+            background-color: #232221;
+            color: #b3aea9;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .footer-content p { max-width: 700px; }
+    </style>
+</head>
+<body>
+
+    <div class="ribbon">
+        DEMO PREVIEW — an unofficial sample website built for Zona Concrete, LLC by Pindola Systems. Not the official website.
+    </div>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">Zona Concrete<span>, LLC</span></a>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#why">Why Us</a>
+                <a href="#receptionist">AI Receptionist Demo</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="tel:5204954919" class="header-phone">Call (520) 495-4919</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Quality Concrete Work in <span>Tucson, Arizona</span></h1>
+                <p>Professional concrete construction for driveways, patios, pool decks, and foundations across Tucson and surrounding areas. Free estimates available by appointment.</p>
+                <a href="tel:5204954919" class="btn">Call (520) 495-4919</a>
+            </div>
+            <div class="hero-card">
+                <h3>Quick Details</h3>
+                <ul>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        98 E Fort Lowell Rd, Tucson, AZ
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        (520) 495-4919
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        mac@zonacrete.com
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        Free estimates by appointment
+                    </li>
+                </ul>
+                <a href="mailto:mac@zonacrete.com" class="btn" style="width: 100%; text-align: center; display: block;">Email Us</a>
+            </div>
+        </div>
+
+        <section id="services">
+            <h2>Our Services</h2>
+            <p class="section-desc">Specialized concrete solutions delivered throughout Tucson and surrounding areas.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Driveways</h3>
+                    <p>Durable, clean concrete driveways built to withstand the Arizona climate and heavy use.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Patios</h3>
+                    <p>Custom concrete patios designed to enhance your outdoor living and entertaining spaces.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Pool Decks</h3>
+                    <p>Functional and attractive pool deck installations built with attention to safety and drainage.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Foundations</h3>
+                    <p>Solid, precise concrete foundations providing structural integrity for residential and commercial builds.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="why">
+            <h2>Why Reliable Communication Matters</h2>
+            <div class="why-container">
+                <div class="why-text">
+                    <p>At Zona Concrete, our crew works directly on job sites throughout Tucson. Because we operate by appointment and spend our days pouring, finishing, and shaping concrete, calls asking for free estimates can sometimes be missed when our hands are busy.</p>
+                    <p>Missing a phone call shouldn't mean missing a potential project. With an AI receptionist in place, every inbound call is answered professionally, details are logged accurately, and callers receive clear callback expectations.</p>
+                </div>
+                <div class="receptionist-section" id="receptionist" style="margin: 0;">
+                    <h3 style="margin-bottom: 0.5rem;">Never Miss a Call</h3>
+                    <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem;">An AI receptionist answers in Zona's name, takes the caller's name, number and project details, logs everything, gives a clear callback expectation, and never quotes prices.</p>
+                    
+                    <div class="sim-box">
+                        <span class="sim-tag">Simulation Demo</span>
+                        <div class="sim-console" id="simConsole">
+                            <div class="sim-msg" id="simPrompt">Click start to test the simulated AI receptionist assistant.</div>
+                            <div id="simArea">
+                                <button class="btn" id="simStartBtn" onclick="startSim()">Start AI Receptionist Demo</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p class="section-desc">Get in touch to schedule your free estimate.</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p><strong>Address:</strong><br>98 E Fort Lowell Rd, Tucson, AZ</p>
+                    <p><strong>Phone:</strong><br><a href="tel:5204954919" style="color: var(--terracotta); text-decoration: none; font-weight: 600;">(520) 495-4919</a></p>
+                    <p><strong>Email:</strong><br><a href="mailto:mac@zonacrete.com" style="color: var(--terracotta); text-decoration: none; font-weight: 600;">mac@zonacrete.com</a></p>
+                    <p><strong>Service Area:</strong><br>Tucson and surrounding areas</p>
+                    <p><strong>Estimates:</strong><br>Free estimates, by appointment</p>
+                </div>
+                <div class="contact-info" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: white;">
+                    <h3 style="margin-bottom: 1rem;">Ready to discuss your project?</h3>
+                    <p style="margin-bottom: 1.5rem;">File us a call today to schedule your consultation and free estimate.</p>
+                    <a href="tel:5204954919" class="btn">Call (520) 495-4919</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>DEMO PREVIEW</strong> — An unofficial sample website built for Zona Concrete, LLC by Pindola Systems. Not the official website.</p>
+            <p>Facts taken from publicly available information on 2026-12-23.</p>
+        </div>
+    </footer>
+
+    <script>
+        let simStep = 0;
+        let simData = { name: '', phone: '', project: '' };
+
+        function startSim() {
+            simStep = 1;
+            renderSim();
+        }
+
+        function handleSimInput(e) {
+            if (e.key === 'Enter') {
+                submitSimInput();
+            }
+        }
+
+        function submitSimInput() {
+            const val = document.getElementById('simVal').value.trim();
+            if (!val) return;
+            if (simStep === 1) {
+                simData.name = val;
+                simStep = 2;
+            } else if (simStep === 2) {
+                simData.phone = val;
+                simStep = 3;
+            } else if (simStep === 3) {
+                simData.project = val;
+                simStep = 4;
+            }
+            renderSim();
+        }
+
+        function renderSim() {
+            const promptEl = document.getElementById('simPrompt');
+            const areaEl = document.getElementById('simArea');
+
+            if (simStep === 1) {
+                promptEl.innerHTML = "AI Receptionist: Hello! Thanks for calling Zona Concrete. What is your name?";
+                areaEl.innerHTML = `
+                    <div class="sim-input-group">
+                        <input type="text" id="simVal" class="sim-input" placeholder="Your name..." onkeypress="handleSimInput(event)">
+                        <button class="btn" onclick="submitSimInput()">Send</button>
+                    </div>
+                `;
+            } else if (simStep === 2) {
+                promptEl.innerHTML = `AI Receptionist: Thanks, ${simData.name}. What is the best callback phone number?`;
+                areaEl.innerHTML = `
+                    <div class="sim-input-group">
+                        <input type="text" id="simVal" class="sim-input" placeholder="Phone number..." onkeypress="handleSimInput(event)">
+                        <button class="btn" onclick="submitSimInput()">Send</button>
+                    </div>
+                `;
+            } else if (simStep === 3) {
+                promptEl.innerHTML = "AI Receptionist: What project are you looking to tackle? (e.g. driveway, patio)";
+                areaEl.innerHTML = `
+                    <div class="sim-input-group">
+                        <input type="text" id="simVal" class="sim-input" placeholder="Project details..." onkeypress="handleSimInput(event)">
+                        <button class="btn" onclick="submitSimInput()">Send</button>
+                    </div>
+                `;
+            } else if (simStep === 4) {
+                promptEl.innerHTML = `<strong>Logged for callback.</strong><br>Name: ${simData.name}<br>Phone: ${simData.phone}<br>Project: ${simData.project}<br><br><span style="font-size:0.85rem; color:var(--muted);">Our crew will call you back shortly to schedule your free estimate. (Note: No pricing was quoted).</span>`;
+                areaEl.innerHTML = `
+                    <button class="btn" onclick="startSim()" style="background:#6b6764;">Restart Simulation</button>
+                `;
+            }
+            const inputEl = document.getElementById('simVal');
+            if (inputEl) inputEl.focus();
+        }
+    </script>
+</body>
+</html>
