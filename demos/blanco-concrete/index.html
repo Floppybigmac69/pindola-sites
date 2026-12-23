@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Blanco Concrete LLC | Commercial & Industrial Concrete in Tucson</title>
+    <style>
+        :root {
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --amber-500: #f59e0b;
+            --amber-600: #d97706;
+            --amber-50: #fffbeb;
+            --white: #ffffff;
+            --text-main: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; }
+        body { color: var(--text-main); background-color: var(--slate-50); line-height: 1.6; }
+        
+        /* Ribbon */
+        .demo-ribbon {
+            background-color: var(--amber-500);
+            color: var(--slate-900);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 0.5rem 1rem;
+            letter-spacing: 0.025em;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            text-decoration: none;
+        }
+        .logo span { color: var(--amber-600); }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--slate-700);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: var(--amber-600); }
+        .nav-phone {
+            background-color: var(--slate-900);
+            color: var(--white) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .nav-phone:hover { background-color: var(--slate-800); }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-800) 100%);
+            color: var(--white);
+            padding: 5rem 1.5rem;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.025em;
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--amber-500);
+            color: var(--slate-900);
+            font-weight: 700;
+            padding: 0.85rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .btn:hover { background-color: var(--amber-600); transform: translateY(-1px); }
+
+        /* Sections */
+        section {
+            padding: 5rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--slate-700);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 0.75rem;
+        }
+        .service-card p {
+            color: var(--slate-700);
+            font-size: 0.95rem;
+        }
+
+        /* Why & Receptionist Section */
+        .split-section {
+            background-color: var(--white);
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 1.5rem;
+        }
+        @media (max-width: 850px) {
+            .split-grid { grid-template-columns: 1fr; gap: 3rem; }
+        }
+        .info-box h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-bottom: 1rem;
+        }
+        .info-box p {
+            color: var(--slate-700);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .check-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .check-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--slate-800);
+            font-weight: 500;
+        }
+        .check-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--amber-600);
+            font-weight: 800;
+        }
+
+        /* AI Simulator Widget */
+        .simulator-card {
+            background: var(--slate-900);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        .simulator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--slate-700);
+            padding-bottom: 1rem;
+        }
+        .simulator-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .badge {
+            background: var(--amber-500);
+            color: var(--slate-900);
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .sim-body {
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .sim-prompt {
+            font-size: 1.05rem;
+            margin-bottom: 1.25rem;
+            color: #e2e8f0;
+        }
+        .sim-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--slate-700);
+            background: var(--slate-800);
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        .sim-input:focus {
+            outline: none;
+            border-color: var(--amber-500);
+        }
+        .sim-buttons {
+            display: flex;
+            gap: 0.75rem;
+        }
+        .sim-btn {
+            background: var(--amber-500);
+            color: var(--slate-900);
+            border: none;
+            padding: 0.6rem 1.25rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .sim-btn:hover { background: var(--amber-600); }
+        .sim-reset {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid var(--slate-700);
+        }
+        .sim-reset:hover { background: var(--slate-800); color: var(--white); }
+        .sim-log {
+            background: var(--slate-800);
+            border-left: 4px solid var(--amber-500);
+            padding: 1rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .contact-box {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .contact-item h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-700);
+            margin-bottom: 0.5rem;
+        }
+        .contact-item p, .contact-item a {
+            font-size: 1.15rem;
+            color: var(--slate-900);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .contact-item a:hover { color: var(--amber-600); }
+
+        /* Footer */
+        footer {
+            background: var(--slate-900);
+            color: #94a3b8;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            font-size: 0.9rem;
+        }
+        footer p { margin-bottom: 0.5rem; }
+        footer .legal { font-size: 0.8rem; color: #64748b; }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="demo-ribbon">
+        DEMO PREVIEW — an unofficial sample website built for Blanco Concrete LLC by Pindola Systems. Not the official website.
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Blanco <span>Concrete</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why">Why Us</a></li>
+                    <li><a href="#receptionist">AI Receptionist</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="tel:5202704271" class="nav-phone">(520) 270-4271</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Commercial & Industrial Concrete Construction in Tucson</h1>
+            <p>Reliable structural foundations, heavy slabs, curbs, walls, and architectural finishes built to exact specifications for local builders and developers.</p>
+            <a href="tel:5202704271" class="btn">Call (520) 270-4271</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Our Concrete Services</h2>
+        <p class="section-subtitle">Precision pours and structural expertise for commercial and industrial projects across Tucson and surrounding areas.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Slabs & Foundations</h3>
+                <p>Heavy-duty structural slabs and reinforced foundations engineered for durability and load-bearing performance.</p>
+            </div>
+            <div class="service-card">
+                <h3>Curbs & Gutters</h3>
+                <p>Precise municipal and commercial curbing solutions built to withstand heavy traffic and weather conditions.</p>
+            </div>
+            <div class="service-card">
+                <h3>Concrete Walls</h3>
+                <p>Retaining walls, structural partition walls, and site walls constructed with rigorous quality control.</p>
+            </div>
+            <div class="service-card">
+                <h3>Stamped & Exposed Aggregate</h3>
+                <p>Architectural decorative finishes that combine structural integrity with striking visual appeal.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="split-section" id="why">
+        <div class="split-grid">
+            <div class="info-box">
+                <h2>Built for Builders & Developers</h2>
+                <p>When you are managing a busy job site, every missed call from a prospective client or contractor is a missed opportunity. Because our estimators are frequently out in the field pouring and inspecting, calls can occasionally be missed.</p>
+                <ul class="check-list">
+                    <li>Serving Tucson and surrounding areas</li>
+                    <li>Commercial & industrial specialists</li>
+                    <li>Reliable scheduling & professional execution</li>
+                </ul>
+                <p>That is why we partnered with Pindola Systems to ensure every single project inquiry is captured instantly, day or night.</p>
+            </div>
+            <div>
+                <div class="simulator-card" id="receptionist">
+                    <div class="simulator-header">
+                        <div class="simulator-title">
+                            AI Receptionist Demo <span class="badge">Simulation</span>
+                        </div>
+                    </div>
+                    <div class="sim-body" id="simContainer">
+                        <div class="sim-prompt">Test our automated receptionist simulator. See how after-hours and field calls are handled seamlessly.</div>
+                        <button class="sim-btn" onclick="startSim()">Start Interactive Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">Contact Blanco Concrete LLC for your next commercial or industrial pour.</p>
+            <div class="contact-box">
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <h4>Address</h4>
+                        <p>210 W Ventura St<br>Tucson, AZ 85705</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Phone</h4>
+                        <p><a href="tel:5202704271">(520) 270-4271</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Email</h4>
+                        <p><a href="mailto:info@blancoconcrete.com">info@blancoconcrete.com</a></p>
+                    </div>
+                </div>
+                <a href="tel:5202704271" class="btn">Call Us Now</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Blanco Concrete LLC</strong> — Tucson, AZ</p>
+        <p>Facts taken from publicly available information on 2026-12-23.</p>
+        <p class="legal">DEMO PREVIEW — An independent sample site created by Pindola Systems. Not affiliated with or endorsed by Blanco Concrete LLC.</p>
+    </footer>
+
+    <script>
+        let simStep = 0;
+        let simData = { name: '', phone: '', project: '' };
+
+        function startSim() {
+            simStep = 1;
+            renderSim();
+        }
+
+        function handleSimInput(e) {
+            if (e.key === 'Enter') {
+                nextSimStep();
+            }
+        }
+
+        function nextSimStep() {
+            const input = document.getElementById('simField');
+            if (!input) return;
+            const val = input.value.trim();
+            if (!val) return;
+
+            if (simStep === 1) {
+                simData.name = val;
+                simStep = 2;
+            } else if (simStep === 2) {
+                simData.phone = val;
+                simStep = 3;
+            } else if (simStep === 3) {
+                simData.project = val;
+                simStep = 4;
+            }
+            renderSim();
+        }
+
+        function resetSim() {
+            simStep = 0;
+            simData = { name: '', phone: '', project: '' };
+            renderSim();
+        }
+
+        function renderSim() {
+            const container = document.getElementById('simContainer');
+            if (!container) return;
+
+            if (simStep === 0) {
+                container.innerHTML = `
+                    <div class="sim-prompt">Test our automated receptionist simulator. See how after-hours and field calls are handled seamlessly.</div>
+                    <button class="sim-btn" onclick="startSim()">Start Interactive Demo</button>
+                `;
+            } else if (simStep === 1) {
+                container.innerHTML = `
+                    <div class="sim-prompt"><strong>AI Assistant:</strong> "Thank you for calling Blanco Concrete. May I have your name, please?"</div>
+                    <input type="text" id="simField" class="sim-input" placeholder="Enter your name..." onkeypress="handleSimInput(event)" autofocus>
+                    <div class="sim-buttons">
+                        <button class="sim-btn" onclick="nextSimStep()">Next</button>
+                        <button class="sim-btn sim-reset" onclick="resetSim()">Reset</button>
+                    </div>
+                `;
+                setTimeout(() => { const f = document.getElementById('simField'); if(f) f.focus(); }, 50);
+            } else if (simStep === 2) {
+                container.innerHTML = `
+                    <div class="sim-prompt"><strong>AI Assistant:</strong> "Thanks, ${simData.name}. What is the best callback phone number?"</div>
+                    <input type="text" id="simField" class="sim-input" placeholder="Enter phone number..." onkeypress="handleSimInput(event)" autofocus>
+                    <div class="sim-buttons">
+                        <button class="sim-btn" onclick="nextSimStep()">Next</button>
+                        <button class="sim-btn sim-reset" onclick="resetSim()">Reset</button>
+                    </div>
+                `;
+                setTimeout(() => { const f = document.getElementById('simField'); if(f) f.focus(); }, 50);
+            } else if (simStep === 3) {
+                container.innerHTML = `
+                    <div class="sim-prompt"><strong>AI Assistant:</strong> "Got it. Briefly, what is the concrete project or pour for?"</div>
+                    <input type="text" id="simField" class="sim-input" placeholder="e.g. Commercial foundation pour in Tucson..." onkeypress="handleSimInput(event)" autofocus>
+                    <div class="sim-buttons">
+                        <button class="sim-btn" onclick="nextSimStep()">Submit</button>
+                        <button class="sim-btn sim-reset" onclick="resetSim()">Reset</button>
+                    </div>
+                `;
+                setTimeout(() => { const f = document.getElementById('simField'); if(f) f.focus(); }, 50);
+            } else if (simStep === 4) {
+                container.innerHTML = `
+                    <div class="sim-prompt"><strong>AI Assistant:</strong> "Thank you, ${simData.name}. Your details have been logged. An estimator from Blanco Concrete will review your project and return your call shortly."</div>
+                    <div class="sim-log">
+                        <strong>Logged Inquiry:</strong><br>
+                        Name: ${simData.name}<br>
+                        Phone: ${simData.phone}<br>
+                        Project: ${simData.project}<br>
+                        <em>Status: Dispatched to team. Expect callback.</em>
+                    </div>
+                    <div class="sim-buttons" style="margin-top: 1rem;">
+                        <button class="sim-btn sim-reset" onclick="resetSim()">Restart Simulation</button>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
